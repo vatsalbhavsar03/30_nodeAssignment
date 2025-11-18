@@ -1,0 +1,33 @@
+<%- include('layout', { body: `
+  <h2 class="mb-4">Student Marksheet</h2>
+  <a href="/add" class="btn btn-primary mb-3">Add Student</a>
+  
+  <table class="table table-bordered">
+    <thead class="table">
+      <tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Subject</th>
+        <th>Marks</th>
+        <th>Grade</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${students.map(student => `
+        <tr>
+          <td>${student.name}</td>
+          <td>${student.rollNo}</td>
+          <td>${student.subject}</td>
+          <td>${student.marks}</td>
+          <td>${student.grade}</td>
+          <td>
+            <a href="/edit/${student._id}" class="btn btn-primary btn-sm">Edit</a>
+            <form action="/delete/${student._id}?_method=DELETE" method="POST" style="display:inline-block">
+              <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>`).join('')}
+    </tbody>
+  </table>
+` }) %>
